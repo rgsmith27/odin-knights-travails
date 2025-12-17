@@ -9,10 +9,9 @@ const knightMoves = (start, end) => {
 
     const queue = [[start, [start]]];
     const visited = new Set();
-    let positionFound = false;
     visited.add(start.toString());
 
-    while(!positionFound){
+    while(queue.length > 0){
         const [current, path] = queue.shift();
         const [x,y] = current;
         if(x == endx && y == endy){
@@ -22,13 +21,12 @@ const knightMoves = (start, end) => {
         for(const [dx,dy] of moves){
             const newPos = [x + dx, y + dy];
             const posString = newPos.toString();
-            if(isValid(newPos) && !visited.has(posString)){
+            if(!visited.has(posString) &&isValid(newPos)){
                 visited.add(posString);
                 queue.push([newPos, [...path, newPos]]);
             }
         }
     }
-    return null;
 };
 
 export{knightMoves}
